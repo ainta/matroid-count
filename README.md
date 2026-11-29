@@ -4,6 +4,8 @@ The number of matroids on ten elements up to isomorphism is
 **3,232,000,741,644**. The number with labeled elements is
 11,727,995,799,397,397,461.
 
+The [paper](paper/main.pdf) and [LaTeX source](paper/main.tex) describe the counting argument, the rank-five sparse paving count, and the relationship between the two archived implementations.
+
 GPT-6 Astra helped discover and implement the optimized algorithms.
 
 The [blog post](https://ainta.github.io/2026-09-22-counting-all-matroids-on-ten-elements/)

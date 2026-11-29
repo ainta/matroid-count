@@ -1,6 +1,6 @@
 {
   "title": "Counting all matroids on ten elements",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "upload_type": "software",
   "description": "<p>Source code, recorded counts, and tests for an exact count of matroids on ten elements up to isomorphism. The result is 3,232,000,741,644 unlabeled matroids and 11,727,995,799,397,397,461 labeled matroids. The repository README gives the reproduction commands. The <a href=\"https://ainta.github.io/2026-09-22-counting-all-matroids-on-ten-elements/\">blog post</a> explains the algorithm.</p><p>GPT-6 Astra helped discover and implement the optimized algorithms. Sunghyeon Jo read the source code and mathematical proofs and verified the correctness of the algorithms and their implementation.</p>",
   "creators": [{"name": "Jo, Sunghyeon"}],
