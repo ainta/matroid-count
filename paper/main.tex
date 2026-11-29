@@ -44,105 +44,106 @@
 
 \title{Counting matroids on ten elements\\by aggregating extensions}
 \author{Sunghyeon Jo}
-\date{September 2026 \textperiodcentered{} Revised November 29, 2026}
+\date{November 29, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We count the matroids on ten elements by counting single-element extensions
-of smaller matroids. There are $\uFive$ isomorphism classes of rank five and
-$\uTen$ across all ranks. On a labeled ground set the total is
-$11\,727\,995\,799\,397\,397\,461$.
-For a parent matroid and an automorphism, we count invariant modular cuts
-by branching on flats below the hyperplanes and counting independent sets
-on the remaining hyperplanes. Weighted sums over the parents give the terms
-of Burnside's lemma for permutations with a fixed point. For derangements
-we count solutions to the basis exchange axioms. At rank five we count the
-sparse paving matroids separately by means of Johnson graphs.
+There are $\uTen$ matroids on ten elements up to isomorphism, of which
+$\uFive$ have rank five. On a fixed labeled set the total is
+$11\,727\,995\,799\,397\,397\,461$. We obtain these counts without listing
+the ten-element matroids. For a permutation with a fixed element, we delete
+that element and count the single-element extensions compatible with the
+remaining permutation. For a permutation without a fixed element, we count
+the invariant families of bases satisfying basis exchange. Burnside's lemma
+combines the two counts. At rank five we also determine the number of sparse
+paving matroids up to isomorphism, $\uSparse$, by counting independent sets
+in Johnson graphs.
 
 \end{abstract}
 
 \section{Introduction}
 
-Let $u_{n,r}$ be the number of matroids of rank $r$ on $n$ elements up to
-isomorphism, and let $L_{n,r}$ be the number on the labeled set
-$[n]=\{1,\ldots,n\}$.
-The count includes matroids with loops, parallel elements or coloops, as well as disconnected matroids. Isomorphism means a permutation of the ground set.
-Duality gives $u_{n,r}=u_{n,n-r}$, but distinct duals remain distinct classes.
+Mayhew and Royle~\cite{MR} catalogued all $383\,172$ matroids on nine
+elements up to isomorphism. At ten elements, Matsumoto, Moriyama, Imai and
+Bremner~\cite{MMIB} obtained the counts through rank four. Duality gives
+the counts above rank five from those below it, leaving just the middle
+rank. We find $\uFive$ isomorphism classes at rank five and $\uTen$ across
+all ranks. A catalogue on ten elements would therefore require more than
+three trillion entries. We compute its size using the much smaller
+nine-element catalogue.
 
-An extension $M$ by one element $e$ has a \emph{parent} $N=M\setminus e$.
-The algorithm generates these smaller matroids and counts their extensions
-in aggregate. For each parent and each of its automorphisms we count invariant extensions by
-branching on flats and counting independent sets. Summing these counts over the
-parents gives the number of isomorphism classes without constructing each extension.
+A single-element extension adds a new element $e$ to a matroid $N$ so that
+deleting $e$ recovers $N$. There is a difficulty in passing from extensions
+to isomorphism classes. The construction remembers which element was added.
+A matroid whose automorphisms act transitively on its ten elements has only
+one way, up to isomorphism, to mark an element. A matroid with trivial
+automorphism group has ten. In general the multiplicity is the number of
+element orbits, so dividing the number of marked classes by ten would give
+the wrong count.
 
-The main computation is rank five on ten elements. Sparse paving matroids
-make up most of the classes in the resulting count, and their description
-by independent sets of a Johnson graph gives a more efficient procedure
-than the general extension constraints. We therefore count them separately
-and restrict the general procedure to the remaining matroids:
+Burnside's lemma reduces the problem to counting labeled matroids fixed by
+a permutation. The permutations of ten elements have 42 cycle types, 30
+with a fixed element and 12 without one. In the first case, choose a fixed
+label $e$. Deleting $e$ leaves a nine-element matroid preserved by the
+remaining permutation. We count the ways to put $e$ back. The other 12
+types are derangements. For each we count the invariant families of bases
+satisfying the basis exchange axiom. The identity permutation gives the
+labeled count directly.
+
+Write $u_{n,r}$ for the number of isomorphism classes of rank-$r$ matroids
+on $n$ elements and $L_{n,r}$ for the number on the labeled set $[n]$.
+Both counts include loops, coloops, parallel elements and disconnected
+matroids. Isomorphism allows permutations of the ground set. A matroid
+and its dual are counted in the same class only when they are isomorphic.
+
+At rank five, the circuit-hyperplanes of a sparse paving matroid form an
+independent set in a Johnson graph. This gives a separate way to count
+the largest family at this rank. Writing $\SP$ for the sparse paving
+matroids and $\nsp$ for the remaining matroids, we obtain
+
 \begin{equation}\label{eq:partition-result}
 u_{10,5}=u^{\SP}_{10,5}+u^{\nsp}_{10,5}
        =\uSparse+\uNonSparse.
 \end{equation}
-The full algorithm also computes ranks three and four, uses elementary
-formulas for ranks zero through two, and obtains the remaining ranks by
-duality. We compare the resulting counts with earlier enumerations in Section~\ref{sec:matroid-results}.
+The calculation also gives the counts at ranks three and four. For ranks
+zero through two we use elementary formulas, and for the upper ranks we
+use duality. The known counts through rank four therefore provide checks.
 
-The mathematical inputs are sets $\Part_{q,r}$ containing one representative
-of each isomorphism class of matroids of rank $r$ on $q$ elements, with their
-automorphism groups. The implementation generates the catalogues from the empty matroid using the
-established extension generator of~\cite{MMIB,IC}; the counting procedure computes
-their automorphism groups from the rank functions. The generator produces
-$|\Part_{9,5}|=190\,214$, agreeing with~\cite{MR}.
-The correspondence between modular cuts and extensions is due to
-Crapo~\cite{Crapo}; canonical construction paths are standard~\cite{McKay}.
-We use these results to count extensions in aggregate.
+Let $\Part_{q,r}$ contain one representative of each rank-$r$ isomorphism
+class on $q$ elements. We generate the parents from the empty matroid using
+the extension generator of~\cite{MMIB,IC}, which uses canonical
+construction paths~\cite{McKay}. We compute their automorphism groups
+from their rank functions. At rank five on nine elements this gives
+$190\,214$ parents, in agreement with~\cite{MR}.
 
-\paragraph{Notation.}
-We use standard matroid terminology as in~\cite{Oxley,MR}. For a matroid
-$N$, write $r_N$, $\cl_N$, $\Fl(N)$, and $\Aut(N)$ for its rank function,
-closure operator, set of flats, and automorphism group. Superscripts
-$\SP$ and $\nsp$ restrict a count to sparse paving matroids and matroids
-that are not sparse paving, respectively. The following table gives the notation used throughout.
-\begin{center}
-\small
-\begin{tabular}{@{}lp{0.69\linewidth}@{}}
-\toprule
-Symbol & Meaning\\
-\midrule
-$u_{n,r},\ L_{n,r}$ & Numbers of unlabeled and labeled matroids\\
-$F_{n,r}(\lambda)$ & Number of labeled matroids fixed by a permutation
-of cycle type $\lambda$\\
-$T_{n,r}(\mu)$ & Weighted sum over parents for a cycle type on $n-1$ elements\\
-$c(N,g)$ & Number of nonempty modular cuts of $N$ invariant under $g$\\
-$i(G),\ i_G(S)$ & Numbers of independent sets of $G$ and $G[S]$,
-including the empty set\\
-$G_{N,g}$ & Graph of conflicts between hyperplane orbits of a parent\\
-$Q_\sigma$ & Graph of conflicts between orbits of subsets in a Johnson graph\\
-$E(T)$ & Number of independent sets of $J(9,4)$ containing $T$\\
-\bottomrule
-\end{tabular}
-\end{center}
+Section~\ref{sec:cuts} counts the extensions of one parent and
+Section~\ref{sec:symmetry} derives the weights with which these counts
+enter Burnside's formula. Sections~\ref{sec:nonsp} and~\ref{sec:sparse}
+give the two parts of the rank-five calculation. We follow the matroid
+terminology of~\cite{Oxley,MR}.
 
 \section{Counting extensions of one parent}\label{sec:cuts}
 
-Let $N$ be a matroid on $E$, of rank $r=r_N(E)$.
-A flat is a set equal to its closure; a hyperplane is a flat
-of rank $r-1$. Two flats form a modular pair when
+Fix a parent matroid $N$ of rank $r$ on a ground set $E$, and let $e$ be
+a new label. To describe an extension, it suffices to specify which flats
+of $N$ span $e$. Write $r_N$ for the rank function and $\cl_N(X)$ for the
+closure of $X$, the set of elements whose addition to $X$ leaves its rank
+unchanged. A flat is a set equal to its closure. We write $\Fl(N)$ for the
+set of flats and $\Aut(N)$ for the automorphism group. The flats of rank
+$r-1$ are the hyperplanes. Two flats $F,H$ form a modular pair when
+
 \begin{equation}\label{eq:modular-pair}
 r_N(F)+r_N(H)=r_N(F\cup H)+r_N(F\cap H).
 \end{equation}
-Let $e\notin E$ be the element to be added.
+The flats spanning $e$ form a \emph{modular cut}. This is a family of
+flats closed upwards under inclusion and closed under intersection whenever
+two of its members form a modular pair. Crapo's theorem~\cite{Crapo}
+(see also~\cite[Theorem 7.2.3]{Oxley}) gives a bijection between modular
+cuts $\mathcal C$ and extensions $M$ on $E\cup\{e\}$ with $M\setminus e=N$.
+The correspondence is given by
 
-\subsection{The Boolean formulation}
-
-A modular cut $\mathcal C\subseteq\Fl(N)$ is upward closed and closed under
-intersection of modular pairs. Crapo's correspondence~\cite{Crapo}, in the
-form of~\cite[Theorem 7.2.3]{Oxley}, identifies
-it with a unique extension $M$ satisfying $M\setminus e=N$. In this
-correspondence,
 \begin{equation}\label{eq:cut-meaning}
 F\in\mathcal C\quad\Longleftrightarrow\quad e\in\cl_M(F).
 \end{equation}
@@ -154,6 +155,23 @@ r_M(X\cup\{e\})=r_N(X)+1-\ind_{\{\cl_N(X)\in\mathcal C\}}.
 The empty cut gives a coloop extension and raises the rank by one.
 Every nonempty cut contains $E$ and gives a rank-preserving extension.
 
+\begin{example}[Adding a point to a three-point line]\label{ex:line}
+Take the uniform matroid $U_{2,3}$ on the labeled points $1,2,3$. Its
+flats are the empty set, the three singletons and the line $E$.
+There are five ways to add $e$ while keeping rank two. It can be a loop,
+it can be parallel to any one of the three points, or it can be a fourth
+distinct point on the line. The corresponding cuts are, respectively,
+all the flats, the pair $\{\{i\},E\}$ for $i=1,2,3$, and $\{E\}$.
+Two distinct singletons in a cut force their intersection, the empty
+flat, into the cut as well. Under the transposition $(12)$ the two
+parallel extensions at points 1 and 2 are exchanged. The loop, the
+parallel extension at point 3, and the fourth distinct point are fixed.
+Thus five labeled extensions for the identity become three for $(12)$.
+The empty cut gives one additional extension of rank three, with $e$
+a coloop.
+\end{example}
+
+\subsection{Encoding the modular cuts}
 Introduce $x_F\in\{0,1\}$ for every flat $F$. The nonempty cuts are exactly
 the satisfying assignments of
 \begin{align}
@@ -184,10 +202,12 @@ exactly when the cut is preserved. Distinct cuts give distinct extensions.
 
 \subsection{Reduction to independent sets}
 
-In this section, call a flat \emph{lower} if its rank is at most $r-2$.
-Branch on the variables for orbits of lower flats and apply unit propagation
-after every assignment. Once these variables are assigned, only variables
-for hyperplane orbits can remain undecided.
+We first decide which flats of rank at most $r-2$ belong to the cut.
+Call these the \emph{lower flats}. After each choice, apply every clause
+that forces a value for one of the remaining variables (unit propagation).
+Once all lower flats are assigned, only hyperplane orbits can remain
+undecided. At this point the problem becomes a graph count. The vertices
+represent undecided orbits, and an edge excludes simultaneous choices.
 
 For fixed $(N,g)$, define a simple graph $G_{N,g}$ whose vertices are the
 $\langle g\rangle$-orbits of hyperplanes of $N$. Two distinct vertices
@@ -218,7 +238,11 @@ Thus the residual clauses are exactly the edge constraints of $G_{N,g}[S]$.
 Selecting an independent set specifies exactly one completion of the cut.
 \end{proof}
 
-The graph $G_{N,g}$ is built once for each $(N,g)$; branching changes only
+For the identity in Example~\ref{ex:line}, excluding the empty flat
+leaves a triangle on the three singletons. Its four independent sets
+account for the four extensions in which $e$ is a nonloop.
+
+We build $G_{N,g}$ once for each $(N,g)$. Branching changes only
 the set $S$. A parent of rank five on nine elements has at
 most $\binom94=126$ hyperplanes and at most
 $\sum_{j=0}^3\binom9j=130$ lower flats: a rank-$j$ flat is the closure of
@@ -228,7 +252,9 @@ some basis of size $j$. This bounds the graph size in the implementation.
 
 For a simple graph $G$, let $i(G)$ count its independent sets, including
 the empty set, and write $i_G(S)=i(G[S])$ for $S\subseteq V(G)$.
-Write $N_G(v)$ for the open neighborhood of $v$.
+Write $N_G(v)$ for the open neighborhood of $v$. An independent set either
+omits $v$, leaving the other vertices available, or includes $v$, excluding
+its neighbors. This partition is the main recurrence below.
 Algorithm~\ref{alg:is} uses a cache keyed by the complete set $S$ for a
 fixed graph. The cache may discard an entry whenever space is needed.
 
@@ -272,10 +298,13 @@ Discarding an entry changes only the amount of repeated work.
 
 \subsection{Counting modular cuts}
 
-We allow a set $\mathcal B$ of \emph{marked} orbit variables and a flag $b$ requiring
-at least one of them to be true. Ordinary extension counting uses $b=0$.
-Section~\ref{sec:nonsp} specifies the marks used to exclude sparse paving
-extensions. Build $\Phi_{N,g}$ and $G=G_{N,g}$ once, and start with $x_E=1$.
+We now combine the branching on lower flats with the count of independent
+sets on the remaining hyperplanes. A second form of the count will be
+needed at rank five. There we mark certain flat orbits and require the cut
+to contain at least one mark (Section~\ref{sec:nonsp}). In
+Algorithm~\ref{alg:cut}, $\mathcal B$ is the set of marked variables.
+The flag $b=1$ imposes this extra condition and $b=0$ gives the ordinary
+count. Both calculations start with $x_E=1$.
 
 \begin{algorithm}{$\Cut(\alpha,b)$ for fixed $\Phi_{N,g}$, $G=G_{N,g}$, and $\mathcal B$}
 \label{alg:cut}
@@ -317,19 +346,15 @@ initial leaf set. These are the terms in lines 6--7. They are disjoint
 and exhaust the required models; when $t=0$ their sum is zero.
 \end{proof}
 
-\begin{example}[Five extensions of a three-point line]\label{ex:line}
-Take $N=U_{2,3}$. Its flats are $\varnothing$, the three singletons, and $E$.
-If $x_{\varnothing}=1$, every flat is selected: the new element is a loop.
-If $x_{\varnothing}=0$ and $g$ is the identity, the conflict graph is $K_3$, with four independent
-sets. The empty set gives $U_{2,4}$, and each singleton makes $e$ parallel
-to one existing point. Thus there are $1+4=5$ rank-preserving labeled
-extensions. For the automorphism $(12)$, the orbit of the first two
-hyperplanes has an internal conflict and is excluded when $x_{\varnothing}=0$.
-Only the empty choice and the third hyperplane remain, giving $1+2=3$
-invariant extensions. The coloop extension is separate and has rank three.
-\end{example}
+
 
 \section{From parent counts to isomorphism classes}\label{sec:symmetry}
+
+The symmetric group $S_n$ acts on labeled matroids by permuting the labels.
+Its orbits are the isomorphism classes. Burnside's lemma gives their number
+as the average number of matroids fixed by a permutation. Conjugate
+permutations fix equally many matroids, so it suffices to compute one
+fixed count for each cycle type.
 
 Let $F_{n,r}(\lambda)$ be the number of labeled matroids of rank $r$ fixed by
 one permutation of cycle type $\lambda\vdash n$. If $a_j(\lambda)$ is the
@@ -345,7 +370,12 @@ The identity term $F_{n,r}(1^n)$ is $L_{n,r}$.
 
 \subsection{Permutations with a fixed element}
 
-Put $q=n-1$. For $N\in\Part_{q,r}$ and $g\in\Aut(N)$, let $c(N,g)$ be
+Fix the label $e=n$ and put $q=n-1$. A permutation fixing $e$ restricts
+to an automorphism of the parent obtained by deleting $e$. Deletion
+preserves rank unless $e$ was a coloop. This accounts for the two parent
+ranks in the following sum.
+
+For $N\in\Part_{q,r}$ and $g\in\Aut(N)$, let $c(N,g)$ be
 the number of nonempty modular cuts invariant under $g$, computed by
 Algorithm~\ref{alg:cut} with $b=0$. For every $\mu\vdash q$, define the
 following weighted sum over parents:
@@ -401,6 +431,11 @@ its class size. Equal cycle types in $S_q$ alone do not establish this
 bijection for a fixed parent: the conjugating permutation must preserve $N$.
 
 \subsection{Permutations without a fixed element}
+
+A derangement has no fixed label to delete. We can count its fixed
+matroids directly from the bases. A permutation preserves a matroid if
+and only if its family of bases is a union of whole orbits of $r$-subsets.
+It remains to impose basis exchange on that family.
 
 For a representative $\sigma$ of type $\lambda\vdash n$, introduce one
 Boolean variable $y_O$ for every orbit $O$ of $r$-subsets under
@@ -466,16 +501,22 @@ Equation~\eqref{eq:burnside} proves the unlabeled count; the identity fixes
 every labeled matroid and gives the second output.
 \end{proof}
 
-\section{Excluding sparse paving extensions}\label{sec:nonsp}
+\section{Counting the extensions that are not sparse paving}\label{sec:nonsp}
 
-A matroid of rank $r$ is paving if every circuit has size at least $r$, and
+For the middle rank we evaluate the two terms in \eqref{eq:partition-result}
+separately. Here we determine which extensions to include in the modular
+cut count. Section~\ref{sec:sparse} counts the sparse paving family using
+circuit-hyperplanes.
+
+A circuit is a minimal dependent set, and a cocircuit is a circuit of
+the dual matroid. A matroid of rank $r$ is paving if every circuit has size at least $r$, and
 sparse paving if both it and its dual are paving. For rank five on ten
 elements this means that every circuit and every cocircuit has size
 at least five. Equivalently, it is paving and every hyperplane has at most
 five elements, since the complement of a hyperplane is a cocircuit.
 
 In this section $N=M\setminus e$ has rank five on nine elements, and $M$
-also has rank five. If $N$ is not sparse paving, neither is $M$: a circuit
+also has rank five. If $N$ is not sparse paving, neither is $M$. A circuit
 of $N$ of size at most four is also a circuit of $M$, and a hyperplane of
 $N$ of size at least six lies in a hyperplane of $M$ of size at least six.
 
@@ -524,8 +565,9 @@ T^{\nsp}_{10,5}(\mu)=
  \sum_{\substack{g\in\Aut(N)\\\type(g)=\mu}}
        \bigl(c^{\nsp}(N,g)+1\bigr),\qquad \mu\vdash9.
 \end{equation}
-The $+1$ is the coloop extension of the dual parent. This pairing is used
-only at $(n,r)=(10,5)$; the general rank calculation keeps the two parent
+The $+1$ counts the coloop extension of the rank-four dual parent. At
+$(n,r)=(10,5)$ this accounts for both parent ranks in a single pass.
+The general rank calculation keeps the two parent
 sets in~\eqref{eq:parent-sum} separate.
 
 Applying Theorem~\ref{thm:aggregation} to the family of matroids that are
@@ -549,20 +591,27 @@ and subtracts the number that are sparse paving.
 
 \section{The sparse paving calculation}\label{sec:sparse}
 
-For $1\le r<n$, let $J(n,r)$ be the Johnson graph: its vertices are the
-$r$-subsets of $[n]$, with two vertices adjacent if and only if their
-intersection has size $r-1$. The circuit-hyperplanes of a sparse paving
-matroid of rank $r$ form an independent set of this graph, and every
-independent set specifies such a matroid~\cite{MR,PvdP}.
-These sets are also called \emph{stable sets} in the literature. Thus
-$L^{\SP}_{n,r}=i(J(n,r))$. This description removes the need to branch on
-lower flats and is the reason for counting this family separately.
-All orbits below are under permutations of the ground set. When $n=2r$,
-complementation also preserves $J(n,r)$; we do not quotient by it, because
-it corresponds to matroid duality.
+A sparse paving matroid can be specified by listing its dependent
+$r$-subsets. Each is both a circuit and a hyperplane, and two distinct
+such sets can have at most $r-2$ elements in common. Conversely, every
+family of $r$-subsets with this intersection property determines a sparse
+paving matroid of rank $r$ when $1\le r<n$~\cite{MR,PvdP}. The remaining
+$r$-subsets are its bases.
+
+The Johnson graph $J(n,r)$ has a vertex for each $r$-subset of $[n]$.
+Two vertices are adjacent when their intersection has size $r-1$. The
+preceding description identifies the labeled sparse paving matroids with
+the independent sets of $J(n,r)$, giving $L^{\SP}_{n,r}=i(J(n,r))$.
+For isomorphism classes we take orbits under permutations of the ground
+set. When $n=2r$, complementation also preserves the Johnson graph. It
+sends a matroid to its dual, so it is excluded from the group used for
+this orbit count.
 
 \subsection{The identity permutation}
 
+The identity fixes every labeled sparse paving matroid. To count them,
+first choose the circuit-hyperplanes through one element. This choice
+forbids particular circuit-hyperplanes among the remaining elements.
 Distinguish $e=n$ and split the family of circuit-hyperplanes into $A$, the blocks
 containing $e$ with $e$ removed, and $B$, the blocks avoiding $e$.
 Define
@@ -641,9 +690,9 @@ so its size is at most $k$.
 We tabulate $E(T)$ for $|T|\le5$ from the
 catalogue of sparse paving matroids of rank four on nine elements. This handles all $251$ parent types
 with $|A|\le5$. Larger parents use Algorithm~\ref{alg:is} on the residual
-graph. This is a choice between two exact formulas for the same count.
+graph. Both methods evaluate the residual graph count in \eqref{eq:split}.
 
-\subsection{The other permutations}
+\subsection{Nonidentity permutations}
 
 For $\sigma\in S_n$, an invariant family of circuit-hyperplanes is a union of
 $\langle\sigma\rangle$-orbits of $r$-subsets. Delete any orbit containing
@@ -683,9 +732,12 @@ other term. Proposition~\ref{prop:is} evaluates these graph counts, and
 Burnside's lemma gives the final sum.
 \end{proof}
 
-\section{Counting all matroids on ten elements}
+\section{Combining the counts by rank}
 
-For the three smallest ranks, direct formulas are sufficient. For $n\ge2$,
+The two families in \eqref{eq:partition-result} account for rank five,
+and Algorithm~\ref{alg:rank} supplies ranks three and four. It remains to
+count the three lowest ranks and use duality. The lowest ranks admit
+direct formulas. For $n\ge2$,
 \begin{align}
 (u_{n,0},L_{n,0})&=(1,1),\nonumber\\
 (u_{n,1},L_{n,1})&=(n,2^n-1),\label{eq:small-ranks}\\
@@ -748,7 +800,65 @@ each rank below five with a distinct rank above five. The last line sums
 these disjoint ranks exactly once.
 \end{proof}
 
-\section{Implementation and computation}
+\section{Results and verification}
+
+\subsection{Numbers of labeled and unlabeled matroids}\label{sec:matroid-results}
+
+Table~\ref{tab:ranks} gives the counts by rank. Summing over the ranks gives
+\begin{equation}\label{eq:totals}
+\boxed{u_{10}=\uTen},\qquad
+\boxed{L_{10}=11\,727\,995\,799\,397\,397\,461}.
+\end{equation}
+The unlabeled counts at ranks zero through four agree with
+\cite[Table 1]{MMIB}. The middle rank contributes $\uFive$ isomorphism classes.
+
+\begin{table}[htbp]
+\centering
+\caption{Computed counts on ten elements. Ranks $10-r$ have the same values.}
+\label{tab:ranks}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Rank $r$ & Unlabeled $u_{10,r}$ & Labeled $L_{10,r}$\\
+\midrule
+0 & 1 & 1\\
+1 & 10 & 1\,023\\
+2 & 128 & 677\,546\\
+3 & 10\,037 & 16\,869\,404\,175\\
+4 & 4\,886\,380\,924 & 17\,716\,560\,870\,661\,325\\
+5 & \uFive & 11\,692\,562\,643\,915\,909\,321\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In each column of the next table, the first row gives the labeled count
+for that family. The second row gives the remainder of the numerator in
+Burnside's formula, $\sum_{\lambda\ne1^{10}}(10!/z_\lambda)
+F^{\SP}_{10,5}(\lambda)$ for the sparse paving family and the same sum
+with superscript $\nsp$ for its complement. Adding the two rows and
+dividing by $10!$ gives the number of isomorphism classes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Sparse paving & Not sparse paving\\
+\midrule
+Identity
+ & 9\,544\,867\,699\,823\,218\,639
+ & 2\,147\,694\,944\,092\,690\,682\\
+Nonidentity permutations
+ & 102\,432\,886\,765\,361 & 155\,742\,427\,712\,518\\
+Unlabeled count & \uSparse & \uNonSparse\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the subsection \emph{Paving matroids of rank 5}, Mayhew and Royle~\cite{MR} estimated
+$2.65\times10^{12}$ sparse paving classes of rank five on ten elements.
+The enumeration gives $\uSparse$ such classes.
+
+The complete tables of numbers of fixed matroids are recorded in
+\texttt{results/fixed\_terms.json}. Appendix~\ref{app:derangements} lists
+the twelve counts for derangements at rank five.
 
 \subsection{Implementation}\label{sec:implementation}
 
@@ -779,7 +889,7 @@ The formulas for derangements use one variable per orbit of subsets and no auxil
 variables. Ganak~\cite{Ganak} is run in exact mode. For the type $2^5$ at
 ranks four and five, the driver fixes eight variables of highest clause
 occurrence and sums all $256$ resulting cubes, using~\eqref{eq:cubes}.
-Completed results are saved so that an interrupted computation can resume.
+Each completed count is saved and can be reused if a run is interrupted.
 
 The following files implement the respective steps in version 1.0.0.
 \begin{center}
@@ -797,63 +907,6 @@ Burnside's lemma and sum over ranks & \texttt{scripts/count.py}\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-\subsection{Results}\label{sec:matroid-results}
-
-Table~\ref{tab:ranks} gives the counts by rank. Summing over the ranks gives
-\begin{equation}\label{eq:totals}
-\boxed{u_{10}=\uTen},\qquad
-\boxed{L_{10}=11\,727\,995\,799\,397\,397\,461}.
-\end{equation}
-The unlabeled counts at ranks zero through four agree with
-\cite[Table 1]{MMIB}. The middle rank contributes $\uFive$ isomorphism classes.
-
-\begin{table}[htbp]
-\centering
-\caption{Computed counts on ten elements. Ranks $10-r$ have the same values.}
-\label{tab:ranks}
-\begin{tabular}{@{}rrr@{}}
-\toprule
-Rank $r$ & Unlabeled $u_{10,r}$ & Labeled $L_{10,r}$\\
-\midrule
-0 & 1 & 1\\
-1 & 10 & 1\,023\\
-2 & 128 & 677\,546\\
-3 & 10\,037 & 16\,869\,404\,175\\
-4 & 4\,886\,380\,924 & 17\,716\,560\,870\,661\,325\\
-5 & \uFive & 11\,692\,562\,643\,915\,909\,321\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The calculation at rank five separates as follows. For each column, the
-middle row is the contribution of all nonidentity permutations to the
-Burnside numerator:
-$\sum_{\lambda\ne1^{10}}(10!/z_\lambda)F^{\SP}_{10,5}(\lambda)$ or
-the same sum with superscript $\nsp$. Adding the first two rows and
-dividing by $10!$ gives the last row.
-\begin{center}
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
- & Sparse paving & Not sparse paving\\
-\midrule
-Identity
- & 9\,544\,867\,699\,823\,218\,639
- & 2\,147\,694\,944\,092\,690\,682\\
-Nonidentity permutations
- & 102\,432\,886\,765\,361 & 155\,742\,427\,712\,518\\
-Unlabeled count & \uSparse & \uNonSparse\\
-\bottomrule
-\end{tabular}
-\end{center}
-Mayhew and Royle~\cite[Section 9.2]{MR} estimated
-$2.65\times10^{12}$ sparse paving classes of rank five on ten elements.
-The enumeration gives $\uSparse$ such classes.
-
-The complete tables of numbers of fixed matroids are recorded in
-\texttt{results/fixed\_terms.json}. Appendix~\ref{app:derangements} lists
-the twelve counts for derangements at rank five.
 
 The version 1.0.0 computation took $389.16$ seconds on $64$ physical cores of two
 AMD EPYC 9354 processors. This includes generating the parents from the
@@ -887,9 +940,11 @@ summaries are in \texttt{results/counts.json},
 \texttt{results/validation.json}, and \texttt{results/provenance.json}.
 
 \noindent\begin{minipage}{\linewidth}
-The implementation is in the \texttt{matroid-count} repository~\cite{Code},
-revision \texttt{d1aaa1468a01}. From its root, on Linux with Python 3.10+,
-GCC, Make, and Boost headers, run:
+The following commands reproduce the version 1 calculation, including
+the sparse paving subtotal. Use revision \texttt{d1aaa1468a01} of the
+\texttt{matroid-count} repository~\cite{Code} on Linux with Python 3.10
+or later, GCC, Make and the Boost headers.
+
 \begin{verbatim}
 python3 scripts/setup.py --audit
 make -j4
@@ -901,13 +956,15 @@ python3 scripts/validate.py --parents runs/n10/parents \
 \end{verbatim}
 \end{minipage}
 \par\smallskip
-The computed total is written to \texttt{runs/n10/total.json}.
-The generated parent ledgers, formulas, and solver logs remain in that
-run directory. Version 2.0.0 counts all extensions together, including sparse paving
-extensions at rank five. Its recorded fixed counts agree with version 1.0.0
-for each of the 42 cycle types at ranks three, four, and five~\cite{Code}.
-The two versions share a parent generator. We are unaware of an independent
-recomputation of the complete middle rank.
+The result is written to \texttt{runs/n10/total.json}. The same directory
+contains the generated parents, formulas and solver logs.
+
+For a second calculation of the totals, version 2.0.0 applies the
+extension method to the whole middle rank~\cite{Code}. It omits the
+separate Johnson-graph calculation. The two versions give the same fixed
+counts for each of the 42 cycle types at each of ranks three, four and
+five. Both use the same parent generator. We are unaware of an independent
+recomputation of the complete rank-five count.
 
 \section*{Use of generative AI}
 GPT-6 Astra assisted with the design and implementation of the counting
@@ -946,6 +1003,28 @@ $2^5$     & 584\,746\,603 & 217\,942\,377 & 366\,804\,226\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Notation}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.69\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$u_{n,r},\ L_{n,r}$ & Numbers of unlabeled and labeled matroids\\
+$F_{n,r}(\lambda)$ & Number of labeled matroids fixed by a permutation
+of cycle type $\lambda$\\
+$T_{n,r}(\mu)$ & Weighted sum over parents for a cycle type on $n-1$ elements\\
+$c(N,g)$ & Number of nonempty modular cuts of $N$ invariant under $g$\\
+$i(G),\ i_G(S)$ & Numbers of independent sets of $G$ and $G[S]$,
+including the empty set\\
+$G_{N,g}$ & Graph of conflicts between hyperplane orbits of a parent\\
+$Q_\sigma$ & Graph of conflicts between orbits of subsets in a Johnson graph\\
+$E(T)$ & Number of independent sets of $J(9,4)$ containing $T$\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{thebibliography}{10}
 \small
